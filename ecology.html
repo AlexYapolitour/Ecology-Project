@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoSphere — the future starts today</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,800;14..32,900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f0f7f0;
+      color: #1a3b2e;
+      overflow-x: hidden;
+    }
+
+    .parallax-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #d4eed7 0%, #a8d5ba 40%, #7bc0a0 100%);
+      z-index: -2;
+      will-change: transform;
+    }
+
+    .parallax-bg::after {
+      content: "🌿🍃🌱🌳";
+      position: absolute;
+      bottom: 5%;
+      right: 2%;
+      font-size: 12rem;
+      opacity: 0.1;
+      letter-spacing: 2rem;
+      transform: rotate(-10deg);
+      pointer-events: none;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    header {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1.8rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(5px);
+      background: rgba(245, 251, 245, 0.2);
+      border-radius: 0 0 30px 30px;
+      margin-bottom: 2rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 2.2rem;
+      font-weight: 900;
+      letter-spacing: -1px;
+      color: #0f3b2a;
+    }
+    .logo i {
+      font-size: 2.8rem;
+      color: #2b7a4b;
+      filter: drop-shadow(0 4px 8px rgba(43, 122, 75, 0.3));
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 2.5rem 0 4rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 10vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1.1;
+      background: linear-gradient(145deg, #0b412a, #2b7a4b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      max-width: 900px;
+    }
+
+    .hero p {
+      font-size: 1.4rem;
+      max-width: 700px;
+      margin: 1.5rem auto 2.5rem;
+      color: #1f4d38;
+      font-weight: 500;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 1rem;
+    }
+    .stat-item {
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(8px);
+      padding: 0.8rem 2rem;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      box-shadow: 0 6px 18px rgba(0, 30, 10, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+    }
+    .stat-item i {
+      color: #1e5e3c;
+      margin-right: 10px;
+    }
+
+    section {
+      margin: 6rem 0;
+    }
+
+    .section-title {
+      font-size: 2.8rem;
+      font-weight: 800;
+      margin-bottom: 2.5rem;
+      letter-spacing: -1px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .section-title i {
+      color: #2b7a4b;
+      font-size: 2.8rem;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2.2rem;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(10px);
+      padding: 2.2rem 1.8rem;
+      border-radius: 40px;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 12px 30px rgba(0, 30, 10, 0.06);
+      transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 30% 40%, rgba(100, 200, 130, 0.08), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.4s;
+      pointer-events: none;
+    }
+    .card:hover {
+      transform: translateY(-14px) scale(1.01);
+      background: rgba(255, 255, 255, 0.75);
+      box-shadow: 0 30px 50px rgba(30, 94, 60, 0.15);
+      border-color: #a0d8b0;
+    }
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card i {
+      font-size: 2.8rem;
+      color: #1e5e3c;
+      margin-bottom: 1.2rem;
+      display: inline-block;
+      background: rgba(43, 122, 75, 0.1);
+      padding: 0.8rem;
+      border-radius: 20px;
+    }
+    .card h3 {
+      font-size: 1.7rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+    }
+    .card p {
+      color: #1f3f30;
+      line-height: 1.6;
+      font-weight: 400;
+    }
+
+    .accordion-item {
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(8px);
+      border-radius: 30px;
+      margin-bottom: 1.2rem;
+      padding: 0.6rem 1.8rem 0.6rem 2.2rem;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      transition: 0.2s;
+      cursor: pointer;
+    }
+    .accordion-item:hover {
+      background: rgba(255, 255, 255, 0.75);
+      border-color: #7bc0a0;
+    }
+    .accordion-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 1.3rem;
+      padding: 0.8rem 0;
+      user-select: none;
+    }
+    .accordion-header i {
+      transition: transform 0.3s;
+      color: #1e5e3c;
+    }
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s;
+      padding: 0 0.5rem;
+      color: #1d3f2e;
+      line-height: 1.6;
+    }
+    .accordion-item.active .accordion-content {
+      max-height: 200px;
+      padding-bottom: 1.5rem;
+    }
+    .accordion-item.active .accordion-header i {
+      transform: rotate(180deg);
+    }
+
+    .cta-section {
+      background: linear-gradient(135deg, #1f5e3d, #0e3a26);
+      border-radius: 70px;
+      padding: 4rem 3rem;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      box-shadow: 0 30px 50px rgba(14, 58, 38, 0.3);
+      margin: 4rem 0;
+    }
+    .cta-section h2 {
+      font-size: 3rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+    .cta-section p {
+      max-width: 550px;
+      font-size: 1.2rem;
+      opacity: 0.85;
+      margin: 1rem 0 2rem;
+    }
+    .cta-section .btn-green {
+      background: white;
+      color: #0e3a26;
+      padding: 1rem 3.5rem;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1.2rem;
+      transition: 0.25s;
+      border: none;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      cursor: pointer;
+      display: inline-block;
+    }
+    .cta-section .btn-green:hover {
+      transform: scale(1.06);
+      background: #e6f5ea;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.3);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2.5rem 0 1.5rem;
+      border-top: 1px solid rgba(43, 122, 75, 0.15);
+      margin-top: 2rem;
+      color: #1f4d38;
+      font-weight: 500;
+    }
+
+    .fade-on-scroll {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+    .fade-on-scroll.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 780px) {
+      header {
+        flex-direction: column;
+        gap: 1.2rem;
+        padding: 1.5rem 0;
+      }
+      .hero h1 {
+        font-size: 2.8rem;
+      }
+      .section-title {
+        font-size: 2.2rem;
+      }
+      .cta-section {
+        padding: 2.5rem 1.5rem;
+      }
+      .cta-section h2 {
+        font-size: 2.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="parallax-bg" id="parallaxBg"></div>
+
+  <div class="container">
+    <header>
+      <div class="logo">
+        <i class="fas fa-leaf"></i> 
+        <span>EcoSphere</span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1>The planet breathes<br>through you</h1>
+      <p><i class="fas fa-globe-asia" style="margin-right: 10px;"></i> Every day is a choice. Make it green.</p>
+      <div class="hero-stats">
+        <span class="stat-item"><i class="fas fa-recycle"></i> 73% waste recycled</span>
+        <span class="stat-item"><i class="fas fa-tree"></i> 1.2M trees planted</span>
+        <span class="stat-item"><i class="fas fa-water"></i> 200+ rivers cleaned</span>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title fade-on-scroll">
+        <i class="fas fa-seedling"></i> Our initiatives
+      </div>
+      <div class="card-grid">
+        <div class="card fade-on-scroll">
+          <i class="fas fa-solar-panel"></i>
+          <h3>Solar energy</h3>
+          <p>We install solar panels in schools and help communities transition to clean energy.</p>
+        </div>
+        <div class="card fade-on-scroll">
+          <i class="fas fa-trash-alt"></i>
+          <h3>Zero waste</h3>
+          <p>Educational programs and waste sorting initiatives in 50+ cities worldwide.</p>
+        </div>
+        <div class="card fade-on-scroll">
+          <i class="fas fa-hand-holding-heart"></i>
+          <h3>Volunteers</h3>
+          <p>Thousands of activists planting trees and restoring ecosystems every day.</p>
+        </div>
+        <div class="card fade-on-scroll">
+          <i class="fas fa-tint"></i>
+          <h3>Clean water</h3>
+          <p>Water body cleanup and installation of filtration systems in vulnerable regions.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title fade-on-scroll">
+        <i class="fas fa-circle-question"></i> Frequently asked questions
+      </div>
+      <div class="accordion" id="ecoAccordion">
+        <div class="accordion-item active fade-on-scroll">
+          <div class="accordion-header" onclick="toggleAccordion(this)">
+            <span>🌱 How can I help right now?</span>
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="accordion-content">Start small: sort your waste, save water and electricity, support local eco-projects. Every action counts!</div>
+        </div>
+        <div class="accordion-item fade-on-scroll">
+          <div class="accordion-header" onclick="toggleAccordion(this)">
+            <span>♻️ Where to recycle?</span>
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="accordion-content">We've created a map of recycling points in your city. Visit the "Map" section — over 300 collection points for plastic, glass, and paper.</div>
+        </div>
+        <div class="accordion-item fade-on-scroll">
+          <div class="accordion-header" onclick="toggleAccordion(this)">
+            <span>🌍 Why does it matter?</span>
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="accordion-content">We lose 10 million hectares of forest every year. Climate change is real. But together, we can reverse this process.</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="cta-section fade-on-scroll">
+      <h2><i class="fas fa-hand-peace" style="margin-right: 12px;"></i> Be part of the change</h2>
+      <p>Join the community that is building a green future today.</p>
+      <button class="btn-green" onclick="alert('Thank you for your interest! We will contact you.')">
+        <i class="fas fa-arrow-right"></i> Get involved
+      </button>
+    </div>
+
+    <footer>
+      <div>© 2026 EcoSphere. Made with <i class="fas fa-heart" style="color: #1e5e3c;"></i> for the planet.</div>
+    </footer>
+  </div>
+
+  <script>
+    const parallaxBg = document.getElementById('parallaxBg');
+    window.addEventListener('scroll', function() {
+      const scrollY = window.scrollY;
+      parallaxBg.style.transform = 'translateY(' + (scrollY * 0.3) + 'px)';
+    });
+
+    function toggleAccordion(header) {
+      var item = header.parentElement;
+      var isActive = item.classList.contains('active');
+      
+      var allItems = document.querySelectorAll('.accordion-item');
+      for (var i = 0; i < allItems.length; i++) {
+        allItems[i].classList.remove('active');
+      }
+      
+      if (!isActive) {
+        item.classList.add('active');
+      }
+    }
+
+    var fadeElements = document.querySelectorAll('.fade-on-scroll');
+    
+    function checkVisibility() {
+      for (var i = 0; i < fadeElements.length; i++) {
+        var el = fadeElements[i];
+        var rect = el.getBoundingClientRect();
+        var windowHeight = window.innerHeight;
+        if (rect.top < windowHeight - 50) {
+          el.classList.add('visible');
+        }
+      }
+    }
+
+    checkVisibility();
+    window.addEventListener('scroll', checkVisibility);
+    window.addEventListener('resize', checkVisibility);
+  </script>
+</body>
+</html>
